@@ -1,0 +1,67 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
+
+class CategorieController extends Controller
+{
+    // Afficher toutes les catégories
+    public function index()
+    {
+        $categories = Categorie::latest()->paginate(10);
+
+        return view('admin.categories.index', compact('categories'));
+    }
+
+    // Afficher le formulaire d'ajout
+    public function create()
+    {
+        return view('admin.categories.create');
+    }
+
+    // Enregistrer une nouvelle catégorie
+    public function store(CategorieRequest $request)
+    {
+        Categorie::create($request->validated());
+
+        return redirect()
+            ->route('admin.categories.index')
+            ->with('success', 'Catégorie ajoutée avec succès !');
+    }
+
+    // Afficher une catégorie
+    public function show(Categorie $categorie)
+    {
+        return view('admin.categories.show', compact('categorie'));
+    }
+
+    // Afficher le formulaire de modification
+    public function edit(Categorie $categorie)
+    {
+        return view('admin.categories.edit', compact('categorie'));
+    }
+
+    // Modifier une catégorie
+    public function update(
+        CategorieRequest $request,
+        Categorie $categorie
+    ) {
+        $categorie->update($request->validated());
+
+        return redirect()
+            ->route('admin.categories.index')
+            ->with('success', 'Catégorie modifiée avec succès !');
+    }
+
+    // Supprimer une catégorie
+    public function destroy(Categorie $categorie)
+    {
+        $categorie->delete();
+
+        return redirect()
+            ->route('admin.categories.index')
+            ->with('success', 'Catégorie supprimée avec succès !');
+    }
+}
