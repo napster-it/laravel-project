@@ -35,4 +35,9 @@ return [
         ],
     ],
 
+    'epharma_superadmin' => [
+    'name' => env('EPHARMA_SUPERADMIN_NAME', 'Super Admin'),
+    'email' => env('EPHARMA_SUPERADMIN_EMAIL'),
+    'password' => env('EPHARMA_SUPERADMIN_PASSWORD'),
+    ],
 ];

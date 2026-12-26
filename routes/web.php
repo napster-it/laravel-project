@@ -2,7 +2,16 @@
 
 use Illuminate\Support\Facades\Route;
 
+// Page d'accueil
 Route::get('/', function () {
-    return view('welcome');
+    return view('home');
 });
-require __DIR__.'/catalogue.php';
+
+// Inclusion des autres fichiers de routes
+require __DIR__ . '/auth.php';
+
+// Routes de Karem (test temporairement désactivé)
+require __DIR__ . '/catalogue.php';
+
+// Routes de Mouad (test temporairement désactivé)
+require __DIR__ . '/boutique.php';
