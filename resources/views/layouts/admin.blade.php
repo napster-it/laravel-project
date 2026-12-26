@@ -92,6 +92,7 @@
             <nav>
                 <a href="/admin">Dashboard</a>
                 <a href="/admin/users">Utilisateurs</a>
+                @if(auth()->user()?->role === 'superadmin') <a href="/admin/journal">Journal</a> @endif
                 <a href="/admin/categories">Catégories</a>
                 <a href="/admin/medicaments">Médicaments</a>
                 <a href="/">Site public</a>
