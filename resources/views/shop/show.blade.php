@@ -16,4 +16,9 @@
     @if ($medicament->ordonnance_requise)
         <p>Une ordonnance est nécessaire pour ce médicament.</p>
     @endif
+        <form method="POST" action="{{ route('panier.store', $medicament) }}">
+        @csrf
+        <input type="number" name="quantite" value="1" min="1" max="100">
+        <button type="submit">Ajouter au panier</button>
+    </form>
 @endsection
