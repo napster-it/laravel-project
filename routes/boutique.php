@@ -15,3 +15,12 @@ Route::get('/boutique/{medicament}', [BoutiqueController::class, 'show'])
 // Panier
 Route::get('/panier', [PanierController::class, 'index'])
     ->name('panier.index');
+
+Route::post('/panier/{medicament}', [PanierController::class, 'store'])
+    ->name('panier.store');
+
+Route::patch('/panier/{medicament}', [PanierController::class, 'update'])
+    ->name('panier.update');
+
+Route::delete('/panier/{medicament}', [PanierController::class, 'destroy'])
+    ->name('panier.destroy');
