@@ -15,3 +15,6 @@ require __DIR__ . '/catalogue.php';
 
 // Routes de Mouad (test temporairement désactivé)
 require __DIR__ . '/boutique.php';
+
+// Journal des activités
+require __DIR__ . '/journal.php';
