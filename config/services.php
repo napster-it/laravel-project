@@ -35,9 +35,21 @@ return [
         ],
     ],
 
+    'epharma_client' => [
+        'name' => env('EPHARMA_CLIENT_NAME', 'Client Demo'),
+        'email' => env('EPHARMA_CLIENT_EMAIL'),
+        'password' => env('EPHARMA_CLIENT_PASSWORD'),
+    ],
+
+    'epharma_admin' => [
+        'name' => env('EPHARMA_ADMIN_NAME', 'Admin Demo'),
+        'email' => env('EPHARMA_ADMIN_EMAIL'),
+        'password' => env('EPHARMA_ADMIN_PASSWORD'),
+    ],
+
     'epharma_superadmin' => [
-    'name' => env('EPHARMA_SUPERADMIN_NAME', 'Super Admin'),
-    'email' => env('EPHARMA_SUPERADMIN_EMAIL'),
-    'password' => env('EPHARMA_SUPERADMIN_PASSWORD'),
+        'name' => env('EPHARMA_SUPERADMIN_NAME', 'Super Admin'),
+        'email' => env('EPHARMA_SUPERADMIN_EMAIL'),
+        'password' => env('EPHARMA_SUPERADMIN_PASSWORD'),
     ],
 ];
