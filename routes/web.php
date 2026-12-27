@@ -18,3 +18,6 @@ require __DIR__ . '/boutique.php';
 
 // Journal des activités
 require __DIR__ . '/journal.php';
+
+// Livraisons
+require __DIR__ . '/livraison.php';
