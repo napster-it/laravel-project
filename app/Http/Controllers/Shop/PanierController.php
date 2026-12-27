@@ -17,7 +17,7 @@ class PanierController extends Controller
         $lignes = $this->panier->lignes();
         $total = $this->panier->total();
 
-        return view('panier.index', compact('lignes', 'total'));
+        return view('shop.panier', compact('lignes', 'total'));
     }
 
     // Ajouter un médicament

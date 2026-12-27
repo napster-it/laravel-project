@@ -27,6 +27,10 @@
             </h3>
             <p>{{ $medicament->categorie->nom }} - {{ $medicament->dosage }} - {{ $medicament->forme }}</p>
             <strong>{{ number_format($medicament->prix, 2, ',', ' ') }} DH</strong>
+
+            @if ($medicament->ordonnance_requise)
+                <p>Ordonnance requise</p>
+            @endif
         </article>
     @empty
         <p>Aucun médicament trouvé.</p>

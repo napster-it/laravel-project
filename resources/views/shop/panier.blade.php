@@ -8,6 +8,9 @@
     @forelse ($lignes as $ligne)
         <article>
             <h3>{{ $ligne['medicament']->nom }}</h3>
+                        @if ($ligne['medicament']->ordonnance_requise)
+                <p>Ordonnance requise</p>
+            @endif
             <p>Prix : {{ number_format($ligne['medicament']->prix, 2, ',', ' ') }} DH</p>
 
             <form method="POST" action="{{ route('panier.update', $ligne['medicament']) }}">
