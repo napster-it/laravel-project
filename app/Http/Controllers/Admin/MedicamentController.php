@@ -3,6 +3,9 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\MedicamentRequest;
+use App\Models\Categorie;
+use App\Models\Medicament;
 use Illuminate\Http\Request;
 
 class MedicamentController extends Controller
@@ -13,7 +16,7 @@ class MedicamentController extends Controller
         $query = Medicament::with('categorie');
 
         if ($request->filled('search')) {
-            $query->where('nom', 'like', '%' . $request->search . '%');
+            $query->where('nom', 'like', '%'.$request->search.'%');
         }
 
         $medicaments = $query->latest()->paginate(10);

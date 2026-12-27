@@ -90,7 +90,11 @@
             <div class="logo">E-PHARMA</div>
 <nav>
     <a href="/">Accueil</a>
-    <a href="/catalogue">Catalogue</a>
+    @if (auth()->user()?->role === 'admin' || auth()->user()?->role === 'superadmin')
+        <a href="{{ route('admin.catalogue') }}">Catalogue</a>
+    @else
+        <a href="{{ route('boutique.index') }}">Catalogue</a>
+    @endif
     <a href="/panier">Panier</a>
 
     @guest
