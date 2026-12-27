@@ -25,4 +25,10 @@ class Medicament extends Model
     {
         return $this->belongsTo(Categorie::class);
     }
+    // Un médicament possède plusieurs lots
+    public function lots()
+    {
+        return $this->hasMany(Lot::class);
+    }
+ 
 }
