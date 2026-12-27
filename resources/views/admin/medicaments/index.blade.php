@@ -11,9 +11,15 @@
         <p class="text-muted">Gérer les médicaments du catalogue.</p>
     </div>
 
-    <a href="{{ route('admin.medicaments.create') }}" class="btn btn-primary">
-        + Ajouter un médicament
-    </a>
+    <div class="d-flex gap-2">
+        <a href="{{ route('admin.categories.create') }}" class="btn btn-primary">
+            + Ajouter une catégorie
+        </a>
+
+        <a href="{{ route('admin.medicaments.create') }}" class="btn btn-primary">
+            + Ajouter un médicament
+        </a>
+    </div>
 </div>
 
 <form action="{{ route('admin.medicaments.index') }}" method="GET" class="mb-3">

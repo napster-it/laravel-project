@@ -14,6 +14,10 @@
     <a href="{{ route('admin.categories.create') }}" class="btn btn-primary">
         + Ajouter une catégorie
     </a>
+
+    <a href="{{ route('admin.medicaments.index') }}" class="btn btn-primary">
+        retour 
+    </a>
 </div>
 
 @if($categories->count() > 0)

@@ -21,7 +21,9 @@ class CatalogueTest extends TestCase
             ->get('/admin/catalogue')
             ->assertOk()
             ->assertSee('Gestion des médicaments')
-            ->assertSee($medicament->nom);
+            ->assertSee($medicament->nom)
+            ->assertSee(route('admin.categories.create'), false)
+            ->assertSee('+ Ajouter une catégorie');
     }
 
     public function test_guest_is_redirected_to_login_from_the_catalogue_page(): void

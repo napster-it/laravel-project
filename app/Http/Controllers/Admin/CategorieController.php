@@ -3,7 +3,8 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
+use App\Http\Requests\CategorieRequest;
+use App\Models\Categorie;
 
 class CategorieController extends Controller
 {
