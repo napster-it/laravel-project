@@ -33,6 +33,9 @@
     @endforelse
 
     <h2>Total : {{ number_format($total, 2, ',', ' ') }} DH</h2>
+        @if ($lignes->isNotEmpty())
+        <p><a href="{{ route('commandes.create') }}">Passer la commande</a></p>
+    @endif
 
     <a href="{{ route('boutique.index') }}">Continuer mes achats</a>
 @endsection

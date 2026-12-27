@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Shop\BoutiqueController;
 use App\Http\Controllers\Shop\PanierController;
+use App\Http\Controllers\Shop\CommandeController;
 
 // Catalogue de la boutique
 Route::get('/boutique', [BoutiqueController::class, 'index'])
@@ -24,3 +25,11 @@ Route::patch('/panier/{medicament}', [PanierController::class, 'update'])
 
 Route::delete('/panier/{medicament}', [PanierController::class, 'destroy'])
     ->name('panier.destroy');
+
+// Commandes : il faut être connecté
+Route::middleware('auth')->group(function () {
+    Route::get('/commande', [CommandeController::class, 'create'])->name('commandes.create');
+    Route::post('/commande', [CommandeController::class, 'store'])->name('commandes.store');
+    Route::get('/mes-commandes', [CommandeController::class, 'index'])->name('commandes.index');
+    Route::get('/mes-commandes/{vente}', [CommandeController::class, 'show'])->name('commandes.show');
+});
