@@ -14,6 +14,8 @@ class DatabaseSeeder extends Seeder
             SuperAdminSeeder::class,
             CatalogueSeeder::class,
             VenteSeeder::class,
+            LotSeeder::class,
+            MouvementStockSeeder::class,
         ]);
     }
 }

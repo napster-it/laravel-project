@@ -17,12 +17,18 @@ class Medicament extends Model
         'forme',
         'prix',
         'seuil_alerte',
-        'ordonnance_requise'
+        'ordonnance_requise',
     ];
 
     // Un médicament appartient à une catégorie
     public function categorie()
     {
         return $this->belongsTo(Categorie::class);
+    }
+
+    // Un médicament possède plusieurs lots
+    public function lots()
+    {
+        return $this->hasMany(Lot::class);
     }
 }
