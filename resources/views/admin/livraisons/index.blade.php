@@ -12,7 +12,9 @@
                 <td>{{ $livraison->adresse }}</td>
                 <td>{{ \App\Models\Livraison::STATUTS[$livraison->statut] }}</td>
                 <td>
-                    @if($suivant = $livraison->suivant())
+                   @if($livraison->vente->statut !== 'validee')
+                    <small>Commande non validée</small>
+                    @elseif($suivant = $livraison->suivant())
                         <form method="POST" action="{{ route('admin.livraisons.avancer', $livraison) }}">
                             @csrf
                             @method('PATCH')
