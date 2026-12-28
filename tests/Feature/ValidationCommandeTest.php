@@ -63,7 +63,7 @@ class ValidationCommandeTest extends TestCase
     public function test_stock_insuffisant_annule_toute_la_transaction(): void
     {
         [$vente, $proche] = $this->preparer(5);
-        $rupture = Medicament::factory()->create();
+        $rupture = Medicament::factory()->create(['ordonnance_requise' => false]);
         LigneVente::factory()->create(['vente_id' => $vente->id, 'medicament_id' => $rupture->id, 'quantite' => 1]);
 
         $this->assertRefuse(fn () => app(VenteService::class)->valider($vente));

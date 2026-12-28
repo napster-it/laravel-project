@@ -40,6 +40,7 @@ class CommandeController extends Controller
         if ($panier->lignes()->isEmpty()) {
             return redirect()->route('panier.index')->with('error', 'Votre panier est vide.');
         }
+     
 
         $vente = $ventes->creerCommande($request->user(), $donnees['adresse']);
 
