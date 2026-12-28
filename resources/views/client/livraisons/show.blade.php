@@ -19,4 +19,6 @@
     </ul>
 
     <p>Total : {{ number_format($livraison->vente->total, 2, ',', ' ') }} DH</p>
+
+    <p><a href="{{ route('factures.telecharger', $livraison->vente) }}">Télécharger la facture</a></p>
 @endsection

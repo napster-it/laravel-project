@@ -21,3 +21,5 @@ require __DIR__ . '/journal.php';
 
 // Livraisons
 require __DIR__ . '/livraison.php';
+// Factures
+require __DIR__ . '/facture.php';
