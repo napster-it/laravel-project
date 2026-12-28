@@ -9,7 +9,10 @@ use RuntimeException;
 
 class VenteService
 {
-    public function __construct(private PanierService $panier) {}
+    public function __construct(
+        private PanierService $panier,
+        private StockService $stock,
+    ) {}
 
     // Transformer le panier en commande en ligne
     public function creerCommande(User $client, string $adresse): Vente
@@ -49,5 +52,60 @@ class VenteService
         $this->panier->vider();
 
         return $vente;
+    }
+
+    // Valider une commande en ligne : c'est ici que le stock est débité
+    public function valider(Vente $vente): void
+    {
+        DB::transaction(function () use ($vente) {
+            // Verrou : un double clic attend ici, puis voit le nouveau statut
+            $vente = Vente::lockForUpdate()->findOrFail($vente->id);
+
+            if ($vente->type !== 'en_ligne' || $vente->statut !== 'en_attente') {
+                throw new RuntimeException('Cette commande ne peut pas être validée.');
+            }
+
+            $lignes = $vente->lignes()->with('medicament')->orderBy('medicament_id')->get();
+
+            if ($lignes->contains(fn ($ligne) => $ligne->medicament->ordonnance_requise)) {
+                throw new RuntimeException('Ordonnance requise : validation impossible pour le moment.');
+            }
+
+            foreach ($lignes as $ligne) {
+                $lots = $this->stock->debiterFefo($ligne->medicament_id, $ligne->quantite);
+
+                // Mémoriser les lots utilisés (lot_id et quantite)
+                $ligne->allocations()->createMany($lots);
+            }
+
+            $vente->update(['statut' => 'validee']);
+        });
+
+        $vente->refresh();
+    }
+
+    // Annuler une commande et remettre le stock dans les lots d'origine
+    public function annuler(Vente $vente): void
+    {
+        DB::transaction(function () use ($vente) {
+            $vente = Vente::lockForUpdate()->findOrFail($vente->id);
+            $livraison = $vente->livraison()->lockForUpdate()->first();
+
+            if ($vente->type !== 'en_ligne'
+                || $vente->statut === 'annulee'
+                || ($livraison && $livraison->statut !== 'en_attente')) {
+                throw new RuntimeException('Cette commande ne peut plus être annulée.');
+            }
+
+            // Une commande en attente n'a aucune allocation : rien à rendre
+            $allocations = $vente->lignes()->with('allocations')->get()
+                ->flatMap->allocations;
+
+            $this->stock->retourner($allocations->toArray());
+
+            $vente->update(['statut' => 'annulee']);
+        });
+
+        $vente->refresh();
     }
 }
