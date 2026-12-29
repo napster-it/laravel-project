@@ -20,4 +20,9 @@ class LigneVente extends Model
     {
         return $this->belongsTo(Medicament::class);
     }
+    // Les lots utilisés pour servir cette ligne
+    public function allocations()
+    {
+        return $this->hasMany(AllocationLot::class);
+    }
 }

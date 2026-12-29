@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\Livraison;
 use App\Models\User;
+use App\Models\Vente;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -14,7 +15,9 @@ class LivraisonTest extends TestCase
     public function test_le_statut_avance_sans_saut(): void
     {
         $admin = User::factory()->create(['role' => 'admin']);
-        $livraison = Livraison::factory()->create();
+        $livraison = Livraison::factory()->create([
+            'vente_id' => Vente::factory()->create(['statut' => 'validee']),
+        ]);
 
         $this->actingAs($admin)->patch("/admin/livraisons/{$livraison->id}", ['statut' => 'livree']);
         $this->assertSame('en_attente', $livraison->fresh()->statut);
@@ -37,5 +40,22 @@ class LivraisonTest extends TestCase
 
         $autre = User::factory()->create(['role' => 'client']);
         $this->actingAs($autre)->get("/mes-livraisons/{$livraison->id}")->assertForbidden();
+    }
+
+    public function test_une_commande_non_validee_ne_part_pas(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin']);
+
+        foreach (['en_attente', 'annulee'] as $statut) {
+            $livraison = Livraison::factory()->create([
+                'vente_id' => Vente::factory()->create(['statut' => $statut]),
+            ]);
+
+            $this->actingAs($admin)
+                ->patch("/admin/livraisons/{$livraison->id}", ['statut' => 'preparee'])
+                ->assertSessionHas('error');
+
+            $this->assertSame('en_attente', $livraison->fresh()->statut);
+        }
     }
 }

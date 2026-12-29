@@ -35,6 +35,11 @@ class Lot extends Model
     {
         return $this->hasMany(MouvementStock::class);
     }
+    
+    public function allocations(): HasMany
+    {
+        return $this->hasMany(AllocationLot::class);
+    }
 
     public function estPerime(): bool
     {

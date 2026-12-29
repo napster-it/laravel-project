@@ -23,5 +23,11 @@ require __DIR__ . '/journal.php';
 require __DIR__ . '/livraison.php';
 // Factures
 require __DIR__ . '/facture.php';
+
+
+// Validation des commandes
+require __DIR__ . '/commandes.php';
+
 // Alertes de stock
 require __DIR__ . '/stock.php';
+
