@@ -31,4 +31,14 @@ class Medicament extends Model
     {
         return $this->hasMany(Lot::class);
     }
+    // Génériques équivalents : même principe actif, dosage et forme
+public function equivalents()
+{
+    return self::where('principe_actif', $this->principe_actif)
+        ->where('dosage', $this->dosage)
+        ->where('forme', $this->forme)
+        ->whereKeyNot($this->id)
+        ->orderBy('prix')
+        ->get();
+}
 }
