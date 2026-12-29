@@ -95,7 +95,9 @@
                 @if(auth()->user()?->role === 'superadmin') <a href="/admin/journal">Journal</a> @endif
                 <a href="/admin/categories">Catégories</a>
                 <a href="/admin/medicaments">Médicaments</a>
-                <a href="/admin/commandes">Commandes</a>
+                
+                <a href="/admin/commandes">Commandes</a> 
+                <a href="/admin/stock/alertes">Alertes stock</a>   
                 <a href="/">Site public</a>
             </nav>
         </div>
