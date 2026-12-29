@@ -130,11 +130,6 @@
                 {{ session('error') }}
             </div>
         @endif
-         @if(session('error'))
-        <div class="alert alert-danger">
-        {{ session('error') }}
-     </div>
-        @endif
         {{-- Erreurs de validation --}}
         @if($errors->any())
             <div class="message error">
