@@ -21,4 +21,15 @@
         <input type="number" name="quantite" value="1" min="1" max="100">
         <button type="submit">Ajouter au panier</button>
     </form>
+    <h2>Médicaments équivalents</h2>
+<ul>
+    @forelse ($medicament->equivalents() as $equivalent)
+        <li>
+            <a href="{{ route('boutique.show', $equivalent) }}">{{ $equivalent->nom }}</a>
+            : {{ number_format($equivalent->prix, 2, ',', ' ') }} DH
+        </li>
+    @empty
+        <li>Aucun équivalent disponible.</li>
+    @endforelse
+</ul>
 @endsection
