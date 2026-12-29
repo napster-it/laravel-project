@@ -95,6 +95,7 @@
                 @if(auth()->user()?->role === 'superadmin') <a href="/admin/journal">Journal</a> @endif
                 <a href="/admin/categories">Catégories</a>
                 <a href="/admin/medicaments">Médicaments</a>
+                <a href="/admin/stock/alertes">Alertes stock</a>
                 <a href="/">Site public</a>
             </nav>
         </div>
@@ -113,8 +114,10 @@
                 {{ session('error') }}
             </div>
         @endif
+       
 
         @if($errors->any())
+
             <div class="message error">
                 <ul>
                     @foreach($errors->all() as $error)
