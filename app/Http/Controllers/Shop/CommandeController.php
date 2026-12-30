@@ -28,21 +28,27 @@ class CommandeController extends Controller
         }
 
         $total = $panier->total();
+        $ordonnanceRequise = $this->ordonnanceRequise($panier);
 
-        return view('shop.commandes.create', compact('total'));
+        return view('shop.commandes.create', compact('total', 'ordonnanceRequise'));
     }
 
     // Enregistrer la commande
     public function store(Request $request, PanierService $panier, VenteService $ventes)
     {
-        $donnees = $request->validate(['adresse' => 'required|string|min:5|max:255']);
+        $donnees = $request->validate([
+            'adresse' => 'required|string|min:5|max:255',
+            'ordonnance' => [
+                $this->ordonnanceRequise($panier) ? 'required' : 'nullable',
+                'file', 'mimes:jpg,jpeg,png', 'max:2048',
+            ],
+        ]);
 
         if ($panier->lignes()->isEmpty()) {
             return redirect()->route('panier.index')->with('error', 'Votre panier est vide.');
         }
-     
 
-        $vente = $ventes->creerCommande($request->user(), $donnees['adresse']);
+        $vente = $ventes->creerCommande($request->user(), $donnees['adresse'], $request->file('ordonnance'));
 
         return redirect()->route('commandes.show', $vente)->with('success', 'Commande enregistrée.');
     }
@@ -53,8 +59,14 @@ class CommandeController extends Controller
         // Un client ne voit que ses commandes
         abort_unless($vente->user_id === $request->user()->id, 403);
 
-        $vente->load('lignes.medicament', 'livraison');
+        $vente->load('lignes.medicament', 'livraison', 'ordonnance');
 
         return view('shop.commandes.show', compact('vente'));
+    }
+
+    // Le panier contient-il un médicament sur ordonnance ?
+    private function ordonnanceRequise(PanierService $panier): bool
+    {
+        return $panier->lignes()->contains(fn ($ligne) => $ligne['medicament']->ordonnance_requise);
     }
 }

@@ -24,6 +24,7 @@
                 <td>{{ $vente->total }} DH</td>
                 <td>{{ ['en_attente' => 'En attente', 'validee' => 'Validée', 'annulee' => 'Annulée'][$vente->statut] ?? $vente->statut }}</td>
                 <td>
+                    @include('admin.ordonnances.bloc')
                     @if($vente->statut === 'en_attente')
                         <form method="POST" action="{{ route('admin.commandes.valider', $vente) }}">
                             @csrf
