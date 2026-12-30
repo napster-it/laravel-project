@@ -24,7 +24,7 @@ class VenteSeeder extends Seeder
             $medicament = $medicaments->random();
 
             $vente = Vente::factory()->create([
-                'user_id' => $client->id,
+                'user_id' => $client->id, 'statut' => $statut === 'en_attente' ? 'en_attente' : 'validee',
                 'total'   => $medicament->prix,
             ]);
 

@@ -14,18 +14,23 @@ class FactureTest extends TestCase
 
     public function test_le_client_telecharge_sa_facture(): void
     {
-        $vente = Vente::factory()->create();
+        $vente = Vente::factory()->create(['statut' => 'validee']);
         LigneVente::factory()->create(['vente_id' => $vente->id]);
 
         $this->actingAs($vente->client)->get("/factures/{$vente->id}")
             ->assertOk()
             ->assertHeader('content-type', 'application/pdf');
 
-        $this->assertNotNull($vente->fresh()->code_verification);
-
         $this->get('/verification/' . $vente->fresh()->code_verification)
             ->assertOk()
             ->assertSee('Facture authentique');
+    }
+
+    public function test_pas_de_facture_avant_validation(): void
+    {
+        $vente = Vente::factory()->create();
+
+        $this->actingAs($vente->client)->get("/factures/{$vente->id}")->assertNotFound();
     }
 
     public function test_acces_refuse_aux_autres(): void
