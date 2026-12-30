@@ -15,7 +15,7 @@ class FactureController extends Controller
         abort_unless($vente->user_id === $user->id || in_array($user->role, ['admin', 'superadmin']), 403);
 
         // Pas de facture pour une vente annulée
-        abort_if($vente->statut === 'annulee', 404);
+        abort_unless($vente->statut === 'validee', 404);
 
         return $factures->pdf($vente)->download("facture-{$vente->id}.pdf");
     }
