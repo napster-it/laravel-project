@@ -95,7 +95,7 @@
     @else
         <a href="{{ route('boutique.index') }}">Catalogue</a>
     @endif
-    <a href="/panier">Panier</a> @auth <a href="/mes-livraisons">Mes livraisons</a> @endauth
+    <a href="/panier">Panier</a>@auth <a href="{{ route('commandes.index') }}">Mes commandes</a> <a href="/mes-livraisons">Mes livraisons</a> @endauth
 
     @guest
         <a href="{{ route('login') }}">Connexion</a>

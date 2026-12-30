@@ -16,7 +16,16 @@
     @endforeach
 
     <h2>Total : {{ number_format($vente->total, 2, ',', ' ') }} DH</h2>
+    @if ($vente->ordonnance)
+        <p>
+            <a href="{{ route('ordonnances.voir', $vente->ordonnance) }}" target="_blank">Mon ordonnance</a> :
+            {{ str_replace('_', ' ', $vente->ordonnance->statut) }}
+        </p>
 
+        @if ($vente->ordonnance->motif_refus)
+            <p>Motif du refus : {{ $vente->ordonnance->motif_refus }}</p>
+        @endif
+    @endif
     @if ($vente->livraison)
         <p>Adresse : {{ $vente->livraison->adresse }}</p>
         <a href="{{ route('suivi.show', $vente->livraison) }}">Suivre la livraison</a>

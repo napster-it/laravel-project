@@ -6,6 +6,7 @@ use App\Models\User;
 use App\Models\Vente;
 use Illuminate\Support\Facades\DB;
 use RuntimeException;
+use Illuminate\Http\UploadedFile;
 
 class VenteService
 {
@@ -15,7 +16,7 @@ class VenteService
     ) {}
 
     // Transformer le panier en commande en ligne
-    public function creerCommande(User $client, string $adresse): Vente
+       public function creerCommande(User $client, string $adresse, ?UploadedFile $photo = null): Vente
     {
         $lignes = $this->panier->lignes();
 
@@ -24,7 +25,11 @@ class VenteService
         }
 
         // Tout est enregistré, ou rien
-        $vente = DB::transaction(function () use ($client, $adresse, $lignes) {
+               // Photo rangée dans le stockage privé (storage/app/private)
+        $fichier = $photo?->store('ordonnances', 'local');
+
+        // Tout est enregistré, ou rien
+        $vente = DB::transaction(function () use ($client, $adresse, $lignes, $fichier)  {
             $vente = Vente::create([
                 'user_id' => $client->id,
                 'type' => 'en_ligne',
@@ -46,6 +51,9 @@ class VenteService
                 'statut' => 'en_attente',
             ]);
 
+            if ($fichier) {
+                $vente->ordonnance()->create(['fichier' => $fichier]);
+            }
             return $vente;
         });
 
@@ -67,8 +75,9 @@ class VenteService
 
             $lignes = $vente->lignes()->with('medicament')->orderBy('medicament_id')->get();
 
-            if ($lignes->contains(fn ($ligne) => $ligne->medicament->ordonnance_requise)) {
-                throw new RuntimeException('Ordonnance requise : validation impossible pour le moment.');
+                       if ($lignes->contains(fn ($ligne) => $ligne->medicament->ordonnance_requise)
+                && $vente->ordonnance?->statut !== 'acceptee') {
+                throw new RuntimeException('Ordonnance requise : elle doit être acceptée avant la validation.');
             }
 
             foreach ($lignes as $ligne) {

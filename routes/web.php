@@ -34,3 +34,6 @@ require __DIR__ . '/stock.php';
 
 // Tableau de bord
 require __DIR__ . '/dashboard.php';
+
+// Ordonnances
+require __DIR__ . '/ordonnances.php';

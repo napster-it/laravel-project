@@ -25,4 +25,9 @@ class Vente extends Model
     {
         return $this->hasOne(Livraison::class);
     }
+
+    public function ordonnance()
+    {
+        return $this->hasOne(Ordonnance::class);
+    }
 }

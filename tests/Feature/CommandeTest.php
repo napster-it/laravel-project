@@ -15,7 +15,7 @@ class CommandeTest extends TestCase
     public function test_commande_fige_le_prix_et_vide_le_panier(): void
     {
         $client = User::factory()->create();
-        $medicament = Medicament::factory()->create(['prix' => 12.50]);
+        $medicament = Medicament::factory()->create(['prix' => 12.50, 'ordonnance_requise' => false]);
 
         $this->actingAs($client)
             ->withSession(['panier' => [$medicament->id => 2]])
