@@ -31,3 +31,6 @@ require __DIR__ . '/commandes.php';
 // Alertes de stock
 require __DIR__ . '/stock.php';
 
+
+// Tableau de bord
+require __DIR__ . '/dashboard.php';
