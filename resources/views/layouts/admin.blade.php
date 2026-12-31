@@ -97,6 +97,7 @@
                 <a href="/admin/medicaments">Médicaments</a>
                 <a href="/admin/commandes">Commandes</a>
                 <a href="/admin/stock/alertes">Alertes stock</a>
+                <a href="/admin/fournisseurs">Fournisseurs</a>
                 <a href="/">Site public</a>
             </nav>
         </div>

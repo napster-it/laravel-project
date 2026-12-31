@@ -37,3 +37,5 @@ require __DIR__ . '/dashboard.php';
 
 // Ordonnances
 require __DIR__ . '/ordonnances.php';
+// Fournisseurs et bons de commande
+require __DIR__ . '/approvisionnement.php';
