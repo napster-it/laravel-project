@@ -39,7 +39,7 @@
     @forelse ($ventes as $vente)
         <article>
             <h3>Vente n°{{ $vente->id }} : {{ number_format($vente->total, 2, ',', ' ') }} DH</h3>
-            <p>Statut : {{ str_replace('_', ' ', $vente->statut) }}</p>
+            <<p>Statut : {{ ['en_attente' => 'En attente', 'validee' => 'Validée', 'annulee' => 'Annulée'][$vente->statut] ?? $vente->statut }}</p>
             <ul>
                 @foreach ($vente->lignes as $ligne)
                     <li>{{ $ligne->quantite }} x {{ $ligne->medicament->nom }}</li>
