@@ -9,11 +9,14 @@ use Illuminate\Http\Request;
 
 class BoutiqueController extends Controller
 {
-    // Liste avec recherche et filtre par catégorie
+    // Liste avec recherche et filtres : catégorie, forme et prix
     public function index(Request $request)
     {
         $recherche = $request->string('q')->trim()->toString();
         $categorieId = $request->integer('categorie');
+        $forme = $request->string('forme')->toString();
+        $prixMin = $request->float('prix_min');
+        $prixMax = $request->float('prix_max');
 
         $medicaments = Medicament::with('categorie')
             ->when($recherche !== '', function ($query) use ($recherche) {
@@ -23,13 +26,20 @@ class BoutiqueController extends Controller
                 });
             })
             ->when($categorieId, fn ($query) => $query->where('categorie_id', $categorieId))
+            ->when($forme !== '', fn ($query) => $query->where('forme', $forme))
+            ->when($prixMin > 0, fn ($query) => $query->where('prix', '>=', $prixMin))
+            ->when($prixMax > 0, fn ($query) => $query->where('prix', '<=', $prixMax))
             ->orderBy('nom')
-            ->simplePaginate(9)
+            ->simplePaginate(12)
             ->withQueryString();
 
         $categories = Categorie::orderBy('nom')->get();
+        $formes = Medicament::distinct()->orderBy('forme')->pluck('forme');
 
-        return view('shop.index', compact('medicaments', 'categories', 'recherche', 'categorieId'));
+        return view('shop.index', compact(
+            'medicaments', 'categories', 'formes',
+            'recherche', 'categorieId', 'forme', 'prixMin', 'prixMax'
+        ));
     }
 
     // Fiche d'un médicament
