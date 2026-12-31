@@ -43,12 +43,6 @@ class MedicamentController extends Controller
             ->with('success', 'Médicament ajouté avec succès !');
     }
 
-    // Afficher un médicament
-    public function show(Medicament $medicament)
-    {
-        return view('admin.medicaments.show', compact('medicament'));
-    }
-
     // Formulaire de modification
     public function edit(Medicament $medicament)
     {

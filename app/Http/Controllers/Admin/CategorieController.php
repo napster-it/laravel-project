@@ -32,12 +32,6 @@ class CategorieController extends Controller
             ->with('success', 'Catégorie ajoutée avec succès !');
     }
 
-    // Afficher une catégorie
-    public function show(Categorie $categorie)
-    {
-        return view('admin.categories.show', compact('categorie'));
-    }
-
     // Afficher le formulaire de modification
     public function edit(Categorie $categorie)
     {
@@ -59,6 +53,13 @@ class CategorieController extends Controller
     // Supprimer une catégorie
     public function destroy(Categorie $categorie)
     {
+        // La suppression effacerait aussi ses médicaments
+        if ($categorie->medicaments()->exists()) {
+            return redirect()
+                ->route('admin.categories.index')
+                ->with('error', 'Suppression impossible : cette catégorie contient des médicaments.');
+        }
+
         $categorie->delete();
 
         return redirect()
