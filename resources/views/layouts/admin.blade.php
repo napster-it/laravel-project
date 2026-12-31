@@ -98,6 +98,7 @@
                 <a href="/admin/commandes">Commandes</a>
                 <a href="/admin/stock/alertes">Alertes stock</a>
                 <a href="/admin/fournisseurs">Fournisseurs</a>
+                <a href="/admin/bons">Bons de commande</a>
                 <a href="/">Site public</a>
             </nav>
         </div>
