@@ -41,3 +41,13 @@ main article p{margin:6px 0}
 /* Deconnexion discrete */
 .compte button{background:#fff;color:var(--fonce);border:1px solid var(--ligne)}
 .compte button:hover{background:var(--pale);color:var(--fonce)}
+
+/* Accueil */
+.hero p{font-size:18px;color:var(--gris)}
+.hero-recherche{max-width:560px;margin-top:20px}
+.titre{margin:36px 0 16px}
+.avantages{margin-bottom:8px}
+.avantages .carte,.produit{display:flex;flex-direction:column;gap:8px}
+.categorie{display:flex;align-items:center;gap:12px;text-decoration:none}
+.pastille{width:44px;height:44px;border-radius:50%;background:var(--pale);color:var(--fonce);display:flex;align-items:center;justify-content:center;font-weight:700}
+.prix{font-size:20px}

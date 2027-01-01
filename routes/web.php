@@ -4,7 +4,11 @@ use Illuminate\Support\Facades\Route;
 
 // Page d'accueil
 Route::get('/', function () {
-    return view('home');
+    // rescue : la page reste affichable même sans base de données
+    return view('home', [
+        'categories' => rescue(fn () => \App\Models\Categorie::orderBy('nom')->take(8)->get(), collect(), false),
+        'produits'   => rescue(fn () => \App\Models\Medicament::latest('id')->take(4)->get(), collect(), false),
+    ]);
 });
 
 // Inclusion des autres fichiers de routes
