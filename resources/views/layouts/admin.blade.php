@@ -5,82 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'Administration - E-pharma')</title>
-
-    <style>
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f4f6f9;
-            color: #263238;
-        }
-
-        header {
-            background: #263746;
-            color: white;
-            padding: 20px 7%;
-        }
-
-        .navbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
-
-        .logo {
-            font-size: 23px;
-            font-weight: bold;
-        }
-
-        nav {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 18px;
-        }
-
-        nav a {
-            color: white;
-            text-decoration: none;
-        }
-
-        nav a:hover {
-            color: #5eead4;
-        }
-
-        main {
-            max-width: 1200px;
-            margin: 30px auto;
-            padding: 20px;
-            min-height: 65vh;
-        }
-
-        .message {
-            padding: 12px;
-            margin-bottom: 15px;
-            border-radius: 6px;
-        }
-
-        .success {
-            background: #d1fae5;
-            color: #065f46;
-        }
-
-        .error {
-            background: #fee2e2;
-            color: #991b1b;
-        }
-
-        footer {
-            text-align: center;
-            padding: 20px;
-            background: #e2e8f0;
-        }
-    </style>
+    <link href="{{ asset('css/epharma.css') }}" rel="stylesheet">
 </head>
 
 <body>
@@ -95,7 +20,7 @@
                 @if(auth()->user()?->role === 'superadmin') <a href="/admin/journal">Journal</a> @endif
                 <a href="/admin/categories">Catégories</a>
                 <a href="/admin/medicaments">Médicaments</a>
-                <a href="/admin/commandes">Commandes</a>
+                <a href="/admin/comptoir">Comptoir</a>
                 <a href="/admin/stock/alertes">Alertes stock</a>
                 <a href="/admin/fournisseurs">Fournisseurs</a>
                 <a href="/admin/bons">Bons de commande</a>
@@ -117,7 +42,7 @@
                 {{ session('error') }}
             </div>
         @endif
-       
+
 
         @if($errors->any())
 

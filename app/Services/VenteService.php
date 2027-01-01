@@ -7,6 +7,7 @@ use App\Models\Vente;
 use Illuminate\Support\Facades\DB;
 use RuntimeException;
 use Illuminate\Http\UploadedFile;
+use App\Models\Medicament;
 
 class VenteService
 {
@@ -61,6 +62,42 @@ class VenteService
 
         return $vente;
     }
+        // Vente au comptoir : [medicament_id => quantité], payée et validée tout de suite
+    public function enregistrerVente(array $quantites, bool $ordonnanceVerifiee = false): Vente
+    {
+        return DB::transaction(function () use ($quantites, $ordonnanceVerifiee) {
+            // Même ordre de verrouillage que pour les commandes en ligne
+            ksort($quantites);
+
+            $medicaments = Medicament::findMany(array_keys($quantites))->keyBy('id');
+
+            if ($medicaments->contains('ordonnance_requise', true) && ! $ordonnanceVerifiee) {
+                throw new RuntimeException('Ordonnance requise : cochez la case après l’avoir vérifiée.');
+            }
+
+            $vente = Vente::create(['type' => 'comptoir', 'statut' => 'validee', 'total' => 0]);
+            $total = 0;
+
+            foreach ($quantites as $id => $quantite) {
+                $medicament = $medicaments[$id];
+
+                $ligne = $vente->lignes()->create([
+                    'medicament_id' => $id,
+                    'quantite' => $quantite,
+                    'prix_unitaire' => $medicament->prix,
+                ]);
+
+                // Même débit FEFO que la vente en ligne
+                $ligne->allocations()->createMany($this->stock->debiterFefo($id, $quantite));
+
+                $total += $medicament->prix * $quantite;
+            }
+
+            $vente->update(['total' => round($total, 2)]);
+
+            return $vente;
+        });
+    }
 
     // Valider une commande en ligne : c'est ici que le stock est débité
     public function valider(Vente $vente): void
@@ -100,8 +137,7 @@ class VenteService
             $vente = Vente::lockForUpdate()->findOrFail($vente->id);
             $livraison = $vente->livraison()->lockForUpdate()->first();
 
-            if ($vente->type !== 'en_ligne'
-                || $vente->statut === 'annulee'
+                        if ($vente->statut === 'annulee'
                 || ($livraison && $livraison->statut !== 'en_attente')) {
                 throw new RuntimeException('Cette commande ne peut plus être annulée.');
             }

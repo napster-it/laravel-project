@@ -30,7 +30,9 @@ class CommandeController extends Controller
         $total = $panier->total();
         $ordonnanceRequise = $this->ordonnanceRequise($panier);
 
-        return view('shop.commandes.create', compact('total', 'ordonnanceRequise'));
+                $lignes = $panier->lignes();
+
+        return view('shop.commandes.create', compact('lignes', 'total', 'ordonnanceRequise'));
     }
 
     // Enregistrer la commande
