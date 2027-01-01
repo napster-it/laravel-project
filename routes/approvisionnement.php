@@ -11,4 +11,6 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin,superadm
 
     Route::resource('bons', BonCommandeController::class)
         ->only(['index', 'create', 'store', 'show']);
+    Route::patch('/bons/{bon}/receptionner', [BonCommandeController::class, 'receptionner'])
+    ->name('bons.receptionner');
 });

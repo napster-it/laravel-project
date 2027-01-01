@@ -8,6 +8,9 @@ use App\Models\Fournisseur;
 use App\Models\Medicament;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use App\Services\Journal;
+use App\Services\StockService;
+use RuntimeException;
 
 class BonCommandeController extends Controller
 {
@@ -58,4 +61,25 @@ class BonCommandeController extends Controller
 
         return view('admin.bons.show', compact('bon'));
     }
+        public function receptionner(Request $request, BonCommande $bon, StockService $stock)
+{
+    // Un numéro de lot et une date future pour chaque ligne
+    $regles = [];
+    foreach ($bon->lignes as $ligne) {
+        $regles["lignes.{$ligne->id}.numero_lot"] = ['required', 'string', 'max:100'];
+        $regles["lignes.{$ligne->id}.date_peremption"] = ['required', 'date', 'after:today'];
+    }
+
+    $donnees = $request->validate($regles);
+
+    try {
+        $stock->receptionner($bon, $donnees['lignes']);
+    } catch (RuntimeException $e) {
+        return back()->with('error', $e->getMessage());
+    }
+
+    Journal::enregistrer('modification', "Bon de commande n°{$bon->id} réceptionné", $bon);
+
+    return back()->with('success', 'Bon réceptionné : les lots sont en stock.');
+}
 }
