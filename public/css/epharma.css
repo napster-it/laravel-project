@@ -51,3 +51,14 @@ main article p{margin:6px 0}
 .categorie{display:flex;align-items:center;gap:12px;text-decoration:none}
 .pastille{width:44px;height:44px;border-radius:50%;background:var(--pale);color:var(--fonce);display:flex;align-items:center;justify-content:center;font-weight:700}
 .prix{font-size:20px}
+
+/* Administration */
+.navbar{display:flex;flex-wrap:wrap;align-items:center;gap:20px;padding:14px 24px;background:#fff;border-bottom:1px solid var(--ligne)}
+.navbar .logo{margin-right:auto}
+.navbar nav{display:flex;flex-wrap:wrap;gap:18px}
+.navbar nav a{text-decoration:none;font-weight:600}
+main h2{margin-top:28px}
+/* Connexion et inscription */
+.login-container,.register-container{width:100%;max-width:440px;margin:0 auto;background:#fff;border:1px solid var(--ligne);border-radius:12px;padding:28px}
+.form-group{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+.login-container button,.register-container button{width:100%}
