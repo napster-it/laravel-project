@@ -41,3 +41,6 @@ require __DIR__ . '/dashboard.php';
 
 // Ordonnances
 require __DIR__ . '/ordonnances.php';
+
+// Comptoir
+require __DIR__ . '/comptoir.php';
