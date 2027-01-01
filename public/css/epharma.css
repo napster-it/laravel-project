@@ -62,3 +62,18 @@ main h2{margin-top:28px}
 .login-container,.register-container{width:100%;max-width:440px;margin:0 auto;background:#fff;border:1px solid var(--ligne);border-radius:12px;padding:28px}
 .form-group{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
 .login-container button,.register-container button{width:100%}
+
+/* Boutique, panier et commandes */
+.catalogue .grille{grid-template-columns:repeat(4,1fr)}
+.filtres label{display:block;margin-bottom:12px}
+.filtres input,.filtres select,.filtres button{width:100%}
+.image-neutre{height:120px;display:flex;align-items:center;justify-content:center;background:var(--pale);color:var(--gris);border-radius:8px}
+.grille .carte form{margin-top:auto}
+.grille .carte button,.commande button,.commande .bouton{width:100%}
+.commande input[type=text],.commande input[type=file]{width:100%}
+.commande .carte{margin-bottom:16px}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+.commande .actions button{width:auto}
+.badge{display:inline-block;padding:4px 12px;border-radius:99px;background:var(--pale);color:var(--fonce);font-weight:600}
+@media (max-width:960px){.catalogue .grille{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.catalogue .grille{grid-template-columns:1fr}}

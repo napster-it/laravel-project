@@ -3,22 +3,14 @@
 @section('title', 'Ma commande - E-pharma')
 
 @section('content')
-    <style>
-        .paiement { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; align-items: start; }
-        .bloc { border: 1px solid #ddd; border-radius: 8px; padding: 16px; background: white; margin-bottom: 16px; }
-        .bloc input[type=text] { width: 100%; }
-        .bloc button { width: 100%; }
-        @media (max-width: 700px) { .paiement { grid-template-columns: 1fr; } }
-    </style>
-
     <h1>Valider ma commande</h1>
 
     <form method="POST" action="{{ route('commandes.store') }}" enctype="multipart/form-data">
         @csrf
 
-        <div class="paiement">
+        <div class="commande">
             <div>
-                <section class="bloc">
+                <section class="carte">
                     <h2>Livraison</h2>
                     <label for="adresse">Adresse de livraison</label>
                     <input type="text" id="adresse" name="adresse" value="{{ old('adresse') }}" required maxlength="255">
@@ -26,7 +18,7 @@
                 </section>
 
                 @if ($ordonnanceRequise)
-                    <section class="bloc">
+                    <section class="carte">
                         <h2>Ordonnance</h2>
                         <label for="ordonnance">Photo (JPG ou PNG, 2 Mo maximum)</label>
                         <input type="file" id="ordonnance" name="ordonnance" accept="image/jpeg,image/png" required>
@@ -34,7 +26,7 @@
                 @endif
             </div>
 
-            <aside class="bloc">
+            <aside class="carte">
                 <h2>Résumé</h2>
 
                 @foreach ($lignes as $ligne)
