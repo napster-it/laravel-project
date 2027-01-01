@@ -7,6 +7,7 @@ use App\Http\Requests\MedicamentRequest;
 use App\Models\Categorie;
 use App\Models\LigneVente;
 use App\Models\Medicament;
+use App\Models\LigneBonCommande;
 use Illuminate\Http\Request;
 
 class MedicamentController extends Controller
@@ -68,12 +69,13 @@ class MedicamentController extends Controller
     public function destroy(Medicament $medicament)
     {
         // Un médicament qui a des lots ou des ventes doit rester dans l'historique
-        if ($medicament->lots()->exists()
-            || LigneVente::where('medicament_id', $medicament->id)->exists()) {
-            return redirect()
-                ->route('admin.medicaments.index')
-                ->with('error', 'Suppression impossible : ce médicament a des lots ou des ventes.');
-        }
+      if ($medicament->lots()->exists()
+    || LigneVente::where('medicament_id', $medicament->id)->exists()
+    || LigneBonCommande::where('medicament_id', $medicament->id)->exists()) {
+    return redirect()
+        ->route('admin.medicaments.index')
+        ->with('error', 'Suppression impossible : ce médicament a des lots, des ventes ou des bons de commande.');
+}
 
         $medicament->delete();
 

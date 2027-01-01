@@ -22,6 +22,8 @@
                 <a href="/admin/medicaments">Médicaments</a>
                 <a href="/admin/comptoir">Comptoir</a>
                 <a href="/admin/stock/alertes">Alertes stock</a>
+                <a href="/admin/fournisseurs">Fournisseurs</a>
+                <a href="/admin/bons">Bons de commande</a>
                 <a href="/">Site public</a>
             </nav>
         </div>

@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\Lot;
 use App\Models\Medicament;
 use App\Models\MouvementStock;
+use App\Models\BonCommande;
 use Illuminate\Support\Facades\DB;
 use RuntimeException;
 
@@ -122,6 +123,40 @@ class StockService
             ->orderBy('date_peremption')
             ->get();
     }
+    // Réception d'un bon : chaque ligne crée un lot
+public function receptionner(BonCommande $bon, array $saisie): void
+{
+    DB::transaction(function () use ($bon, $saisie) {
+        // Verrou : un double clic ne crée pas les lots deux fois
+        $bon = BonCommande::lockForUpdate()->findOrFail($bon->id);
+
+        if ($bon->statut !== 'en_attente') {
+            throw new RuntimeException('Ce bon a déjà été réceptionné.');
+        }
+
+        foreach ($bon->lignes as $ligne) {
+            $infos = $saisie[$ligne->id];
+
+            $lot = Lot::create([
+                'medicament_id'   => $ligne->medicament_id,
+                'numero'          => $infos['numero_lot'],
+                'date_peremption' => $infos['date_peremption'],
+                'quantite'        => $ligne->quantite,
+            ]);
+
+            MouvementStock::create([
+                'lot_id'   => $lot->id,
+                'type'     => 'entree',
+                'quantite' => $ligne->quantite,
+                'date'     => today(),
+            ]);
+
+            $ligne->update($infos);
+        }
+
+        $bon->update(['statut' => 'recu', 'date_reception' => now()]);
+    });
+}
 
     public function medicamentsACommander()
     {
