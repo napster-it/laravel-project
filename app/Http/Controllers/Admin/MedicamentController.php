@@ -5,10 +5,11 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\MedicamentRequest;
 use App\Models\Categorie;
+use App\Models\LigneBonCommande;
 use App\Models\LigneVente;
 use App\Models\Medicament;
-use App\Models\LigneBonCommande;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class MedicamentController extends Controller
 {
@@ -37,7 +38,13 @@ class MedicamentController extends Controller
     // Enregistrer un médicament
     public function store(MedicamentRequest $request)
     {
-        Medicament::create($request->validated());
+        $donnees = $request->validated();
+
+        if ($request->hasFile('image')) {
+            $donnees['image'] = $request->file('image')->store('medicaments', 'public');
+        }
+
+        Medicament::create($donnees);
 
         return redirect()
             ->route('admin.medicaments.index')
@@ -49,16 +56,27 @@ class MedicamentController extends Controller
     {
         $categories = Categorie::all();
 
-        return view('admin.medicaments.edit',
-            compact('medicament', 'categories'));
+        return view('admin.medicaments.edit', compact('medicament', 'categories'));
     }
 
     // Modifier un médicament
-    public function update(
-        MedicamentRequest $request,
-        Medicament $medicament
-    ) {
-        $medicament->update($request->validated());
+    public function update(MedicamentRequest $request, Medicament $medicament)
+    {
+        $donnees = $request->validated();
+        $ancienne = $medicament->image;
+
+        // Sans nouveau fichier, on garde la photo actuelle
+        unset($donnees['image']);
+
+        if ($request->hasFile('image')) {
+            $donnees['image'] = $request->file('image')->store('medicaments', 'public');
+        }
+
+        $medicament->update($donnees);
+
+        if ($ancienne && isset($donnees['image'])) {
+            Storage::disk('public')->delete($ancienne);
+        }
 
         return redirect()
             ->route('admin.medicaments.index')
@@ -68,16 +86,20 @@ class MedicamentController extends Controller
     // Supprimer un médicament
     public function destroy(Medicament $medicament)
     {
-        // Un médicament qui a des lots ou des ventes doit rester dans l'historique
-      if ($medicament->lots()->exists()
-    || LigneVente::where('medicament_id', $medicament->id)->exists()
-    || LigneBonCommande::where('medicament_id', $medicament->id)->exists()) {
-    return redirect()
-        ->route('admin.medicaments.index')
-        ->with('error', 'Suppression impossible : ce médicament a des lots, des ventes ou des bons de commande.');
-}
+        // Un médicament utilisé doit rester dans l'historique
+        if ($medicament->lots()->exists()
+            || LigneVente::where('medicament_id', $medicament->id)->exists()
+            || LigneBonCommande::where('medicament_id', $medicament->id)->exists()) {
+            return redirect()
+                ->route('admin.medicaments.index')
+                ->with('error', 'Suppression impossible : ce médicament a des lots, des ventes ou des bons de commande.');
+        }
 
         $medicament->delete();
+
+        if ($medicament->image) {
+            Storage::disk('public')->delete($medicament->image);
+        }
 
         return redirect()
             ->route('admin.medicaments.index')

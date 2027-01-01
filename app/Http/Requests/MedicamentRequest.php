@@ -2,7 +2,6 @@
 
 namespace App\Http\Requests;
 
-use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 
 class MedicamentRequest extends FormRequest
@@ -23,6 +22,7 @@ class MedicamentRequest extends FormRequest
             'prix' => 'required|numeric|min:0.01',
             'seuil_alerte' => 'required|integer|min:0',
             'ordonnance_requise' => 'required|boolean',
+            'image' => 'nullable|file|mimes:jpg,jpeg,png,webp|max:2048',
         ];
     }
 }

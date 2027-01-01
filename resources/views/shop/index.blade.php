@@ -54,7 +54,11 @@
             <div class="grille">
                 @forelse ($medicaments as $medicament)
                     <article class="carte">
-                        <div class="image-neutre">Pas de photo</div>
+                       @if ($medicament->image)
+    <img src="{{ asset('storage/' . $medicament->image) }}" alt="{{ $medicament->nom }}" style="width:100%; height:110px; object-fit:contain">
+@else
+    <div class="image-neutre">Pas de photo</div>
+@endif
 
                         <h3>
                             <a href="{{ route('boutique.show', $medicament) }}">{{ $medicament->nom }}</a>

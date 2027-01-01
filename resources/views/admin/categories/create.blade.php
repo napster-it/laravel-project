@@ -1,12 +1,12 @@
 
-@extends('admin.layouts.app')
+@extends('layouts.admin')
 
 @section('title', 'Ajouter une catégorie')
 
 @section('content')
 
-<div class="card shadow-sm">
-    <div class="card-header bg-primary text-white">
+<div class="carte">
+    <div class="titre">
         Ajouter une catégorie
     </div>
 
@@ -14,7 +14,7 @@
         <form action="{{ route('admin.categories.store') }}" method="POST">
             @csrf
 
-            <div class="mb-3">
+            <div class="form-group">
                 <label for="nom" class="form-label">Nom de la catégorie</label>
 
                 <input
@@ -32,11 +32,11 @@
                 @enderror
             </div>
 
-            <button type="submit" class="btn btn-success">
+            <button type="submit" class="bouton">
                 Enregistrer
             </button>
 
-            <a href="{{ route('admin.categories.index') }}" class="btn btn-secondary">
+            <a href="{{ route('admin.categories.index') }}" class="bouton">
                 Retour
             </a>
         </form>

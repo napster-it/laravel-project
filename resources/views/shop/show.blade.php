@@ -6,6 +6,9 @@
     <p><a href="{{ route('boutique.index') }}">Retour à la boutique</a></p>
 
     <h1>{{ $medicament->nom }}</h1>
+    @if ($medicament->image)
+    <img src="{{ asset('storage/' . $medicament->image) }}" alt="{{ $medicament->nom }}" style="max-width:300px">
+@endif
 
     <div class="commande">
         <section class="carte">

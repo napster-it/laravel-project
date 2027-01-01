@@ -1,12 +1,12 @@
 
-@extends('admin.layouts.app')
+@extends('layouts.admin')
 
 @section('title', 'Modifier une catégorie')
 
 @section('content')
 
-<div class="card shadow-sm">
-    <div class="card-header bg-warning">
+<div class="carte">
+    <div class="titre">
         Modifier la catégorie
     </div>
 
@@ -15,7 +15,7 @@
             @csrf
             @method('PUT')
 
-            <div class="mb-3">
+            <div class="form-group">
                 <label for="nom" class="form-label">Nom de la catégorie</label>
 
                 <input
@@ -28,11 +28,11 @@
                 >
             </div>
 
-            <button type="submit" class="btn btn-success">
+            <button type="submit" class="bouton">
                 Enregistrer les modifications
             </button>
 
-            <a href="{{ route('admin.categories.index') }}" class="btn btn-secondary">
+            <a href="{{ route('admin.categories.index') }}" class="bouton">
                 Annuler
             </a>
         </form>

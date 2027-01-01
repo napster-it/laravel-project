@@ -1,5 +1,5 @@
 
-@extends('admin.layouts.app')
+@extends('layouts.admin')
 
 @section('title', 'Gestion des catégories')
 
@@ -11,18 +11,18 @@
         <p class="text-muted">Gérer les catégories des médicaments.</p>
     </div>
 
-    <a href="{{ route('admin.categories.create') }}" class="btn btn-primary">
+    <a href="{{ route('admin.categories.create') }}" class="bouton">
         + Ajouter une catégorie
     </a>
 
-    <a href="{{ route('admin.medicaments.index') }}" class="btn btn-primary">
+    <a href="{{ route('admin.medicaments.index') }}" class="bouton">
         retour 
     </a>
 </div>
 
 @if($categories->count() > 0)
 
-    <div class="card shadow-sm">
+    <div class="carte">
         <div class="card-body">
 
             <table class="table table-hover align-middle">
@@ -44,19 +44,19 @@
 
                             <td>
                                 <a href="{{ route('admin.categories.edit', $categorie->id) }}"
-                                   class="btn btn-sm btn-warning">
+                                   class="bouton">
                                     Modifier
                                 </a>
 
                                 <form action="{{ route('admin.categories.destroy', $categorie->id) }}"
                                       method="POST"
-                                      class="d-inline"
+                                      style="display:inline"
                                       onsubmit="return confirm('Voulez-vous vraiment supprimer cette catégorie ?')">
 
                                     @csrf
                                     @method('DELETE')
 
-                                    <button type="submit" class="btn btn-sm btn-danger">
+                                    <button type="submit" class="bouton">
                                         Supprimer
                                     </button>
                                 </form>
@@ -66,14 +66,15 @@
                 </tbody>
             </table>
 
-            {{ $categories->links() }}
+            @if($categories->previousPageUrl()) <a href="{{ $categories->previousPageUrl() }}">Précédent</a> @endif
+        @if($categories->nextPageUrl()) <a href="{{ $categories->nextPageUrl() }}">Suivant</a> @endif
 
         </div>
     </div>
 
 @else
 
-    <div class="alert alert-info">
+    <div class="message success">
         Aucune catégorie disponible pour le moment.
     </div>
 

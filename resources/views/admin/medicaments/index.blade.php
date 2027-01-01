@@ -1,5 +1,5 @@
 
-@extends('admin.layouts.app')
+@extends('layouts.admin')
 
 @section('title', 'Gestion des médicaments')
 
@@ -11,19 +11,19 @@
         <p class="text-muted">Gérer les médicaments du catalogue.</p>
     </div>
 
-    <div class="d-flex gap-2">
-        <a href="{{ route('admin.categories.create') }}" class="btn btn-primary">
+    <div style="display:flex;gap:8px">
+        <a href="{{ route('admin.categories.create') }}" class="bouton">
             + Ajouter une catégorie
         </a>
 
-        <a href="{{ route('admin.medicaments.create') }}" class="btn btn-primary">
+        <a href="{{ route('admin.medicaments.create') }}" class="bouton">
             + Ajouter un médicament
         </a>
     </div>
 </div>
 
-<form action="{{ route('admin.medicaments.index') }}" method="GET" class="mb-3">
-    <div class="input-group">
+<form action="{{ route('admin.medicaments.index') }}" method="GET" class="recherche">
+    <div class="recherche">
         <input
             type="text"
             name="search"
@@ -32,7 +32,7 @@
             value="{{ request('search') }}"
         >
 
-        <button class="btn btn-outline-primary" type="submit">
+        <button class="bouton" type="submit">
             Rechercher
         </button>
     </div>
@@ -40,7 +40,7 @@
 
 @if($medicaments->count() > 0)
 
-<div class="card shadow-sm">
+<div class="carte">
     <div class="card-body">
         <table class="table table-hover align-middle">
             <thead class="table-light">
@@ -72,18 +72,18 @@
 
                     <td>
                         <a href="{{ route('admin.medicaments.edit', $medicament->id) }}"
-                           class="btn btn-sm btn-warning">
+                           class="bouton">
                             Modifier
                         </a>
 
                         <form action="{{ route('admin.medicaments.destroy', $medicament->id) }}"
                               method="POST"
-                              class="d-inline"
+                              style="display:inline"
                               onsubmit="return confirm('Supprimer ce médicament ?')">
                             @csrf
                             @method('DELETE')
 
-                            <button class="btn btn-sm btn-danger">
+                            <button class="bouton">
                                 Supprimer
                             </button>
                         </form>
@@ -93,12 +93,13 @@
             </tbody>
         </table>
 
-        {{ $medicaments->links() }}
+        @if($medicaments->previousPageUrl()) <a href="{{ $medicaments->previousPageUrl() }}">Précédent</a> @endif
+        @if($medicaments->nextPageUrl()) <a href="{{ $medicaments->nextPageUrl() }}">Suivant</a> @endif
     </div>
 </div>
 
 @else
-    <div class="alert alert-info">
+    <div class="message success">
         Aucun médicament trouvé.
     </div>
 @endif
