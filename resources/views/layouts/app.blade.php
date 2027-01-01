@@ -1,121 +1,56 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'E-pharma')</title>
-
-    <style>
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f5f7fa;
-            color: #263238;
-        }
-
-        header {
-            background: #087f70;
-            color: white;
-            padding: 18px 7%;
-        }
-
-        .navbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
-
-        .logo {
-            font-size: 24px;
-            font-weight: bold;
-        }
-
-        nav {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 20px;
-        }
-
-        nav a {
-            color: white;
-            text-decoration: none;
-        }
-
-        nav a:hover {
-            text-decoration: underline;
-        }
-
-        main {
-            max-width: 1100px;
-            margin: 30px auto;
-            padding: 20px;
-            min-height: 65vh;
-        }
-
-        .message {
-            padding: 12px;
-            margin-bottom: 15px;
-            border-radius: 6px;
-        }
-
-        .success {
-            background: #d1fae5;
-            color: #065f46;
-        }
-
-        .error {
-            background: #fee2e2;
-            color: #991b1b;
-        }
-
-        footer {
-            text-align: center;
-            padding: 20px;
-            background: #e8eeee;
-        }
-    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="{{ asset('css/epharma.css') }}" rel="stylesheet">
 </head>
 
 <body>
 
-    <header>
-        <div class="navbar">
-            <div class="logo">E-PHARMA</div>
-<nav>
-    <a href="/">Accueil</a>
-    @if (auth()->user()?->role === 'admin' || auth()->user()?->role === 'superadmin')
-        <a href="{{ route('admin.catalogue') }}">Catalogue</a>
-    @else
-        <a href="{{ route('boutique.index') }}">Catalogue</a>
-    @endif
-    <a href="/panier">Panier</a>@auth <a href="{{ route('commandes.index') }}">Mes commandes</a> <a href="/mes-livraisons">Mes livraisons</a> @endauth
+    <header class="entete">
+        <div class="barre">
+            <a class="logo" href="/">E-pharma</a>
 
-    @guest
-        <a href="{{ route('login') }}">Connexion</a>
-        <a href="{{ route('register') }}">Inscription</a>
-    @endguest
+            <form class="recherche" method="GET" action="{{ route('boutique.index') }}">
+                <input name="q" aria-label="Rechercher un médicament" placeholder="Nom ou principe actif">
+                <button type="submit">Rechercher</button>
+            </form>
 
-    @auth
-        <span>Bonjour, {{ Auth::user()->name }}</span>
-
-        <form action="{{ route('logout') }}" method="POST">
-            @csrf
-            <button type="submit">Déconnexion</button>
-        </form>
-    @endauth
-</nav>
-
+            <div class="compte">
+                @guest
+                    <a href="{{ route('login') }}">Connexion</a>
+                    <a href="{{ route('register') }}">Inscription</a>
+                @endguest
+                @auth
+                    <span>Bonjour, {{ Auth::user()->name }}</span>
+                    <form action="{{ route('logout') }}" method="POST">
+                        @csrf
+                        <button type="submit">Déconnexion</button>
+                    </form>
+                @endauth
+                <a href="/panier">Panier</a>
+            </div>
         </div>
+
+        <nav class="menu">
+            <a href="/">Accueil</a>
+            @if (in_array(auth()->user()?->role, ['admin', 'superadmin']))
+                <a href="{{ route('admin.catalogue') }}">Catalogue</a>
+                <a href="/admin">Administration</a>
+            @else
+                <a href="{{ route('boutique.index') }}">Catalogue</a>
+            @endif
+            @auth
+                <a href="{{ route('commandes.index') }}">Mes commandes</a>
+                <a href="/mes-livraisons">Mes livraisons</a>
+            @endauth
+        </nav>
     </header>
 
-    <main>
+<main>
 
         {{-- Message de succès --}}
         @if(session('success'))
