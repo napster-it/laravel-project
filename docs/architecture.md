@@ -14,24 +14,25 @@ flowchart LR
   E --> DB[(MySQL)]
 ```
 
-## Arborescence prévue
+## Arborescence
 
 ```text
 app/
   Http/
     Controllers/
-      Admin/        Medicament, Lot, Vente, Ordonnance, Livraison,
-                    Fournisseur, BonCommande, Dashboard
-      SuperAdmin/   Admin, JournalActivite
-      Client/       Catalogue, Commande, Suivi
+      Admin/        catalogue, commandes, comptoir, livraisons, stock,
+                    tableau de bord, journal, administrateurs
+      Auth/         connexion, inscription
+      Shop/         boutique, panier, commandes du client
     Middleware/     CheckRole
     Requests/       validation des formulaires
-  Models/           une classe par entité du diagramme
-  Services/         StockService, VenteService, FactureService
-database/
-  migrations/
-  seeders/          compte superadmin, données de démonstration
-resources/views/    layouts/ admin/ superadmin/ client/
-routes/web.php      groupes par rôle
+  Models/           une classe par entité
+  Services/         StockService, VenteService, PanierService,
+                    FactureService, Journal
+database/           migrations, factories, seeders
+resources/views/    vues Blade
+routes/             un fichier par module, chargé par web.php
+public/css/         epharma.css (charte commune)
+tests/Feature/      tests fonctionnels
 docs/               conception et architecture
 ```
