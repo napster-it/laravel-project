@@ -1,3 +1,12 @@
+# Conception
+
+## Acteurs
+| Acteur | Droits |
+| --- | --- |
+| Client | Catalogue, commande, ordonnance, suivi de livraison, facture |
+| Admin | Stocks, lots, ventes, ordonnances, livraisons, fournisseurs, tableau de bord |
+| SuperAdmin | Droits de l'admin, gestion des admins, journal d'activité |
+
 ## Classes
 
 ```mermaid
