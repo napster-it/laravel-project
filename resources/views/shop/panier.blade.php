@@ -3,23 +3,16 @@
 @section('title', 'Mon panier - E-pharma')
 
 @section('content')
-    <style>
-        .paiement { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; align-items: start; }
-        .bloc { border: 1px solid #ddd; border-radius: 8px; padding: 16px; background: white; margin-bottom: 16px; }
-        .actions { display: flex; flex-wrap: wrap; gap: 8px; }
-        @media (max-width: 700px) { .paiement { grid-template-columns: 1fr; } }
-    </style>
-
     <h1>Mon panier</h1>
 
-    <div class="paiement">
+    <div class="commande">
         <div>
             @forelse ($lignes as $ligne)
-                <article class="bloc">
+                <article class="carte">
                     <h3>{{ $ligne['medicament']->nom }}</h3>
 
                     @if ($ligne['medicament']->ordonnance_requise)
-                        <p>Ordonnance requise</p>
+                        <p><span class="badge">Ordonnance requise</span></p>
                     @endif
 
                     <p>Prix : {{ number_format($ligne['medicament']->prix, 2, ',', ' ') }} DH</p>
@@ -46,11 +39,11 @@
             @endforelse
         </div>
 
-        <aside class="bloc">
+        <aside class="carte">
             <h2>Total : {{ number_format($total, 2, ',', ' ') }} DH</h2>
 
             @if ($lignes->isNotEmpty())
-                <p><a href="{{ route('commandes.create') }}">Passer la commande</a></p>
+                <p><a class="bouton" href="{{ route('commandes.create') }}">Passer la commande</a></p>
             @endif
 
             <p><a href="{{ route('boutique.index') }}">Continuer mes achats</a></p>

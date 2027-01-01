@@ -3,24 +3,10 @@
 @section('title', 'Boutique - E-pharma')
 
 @section('content')
-    {{-- Mise en page seulement : les couleurs viendront avec la base du style --}}
-    <style>
-        .boutique { display: grid; grid-template-columns: 220px 1fr; gap: 24px; align-items: start; }
-        .filtres label { display: block; margin-bottom: 12px; }
-        .filtres input, .filtres select, .filtres button { width: 100%; }
-        .grille { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-        .carte { display: flex; flex-direction: column; border: 1px solid #ddd; border-radius: 8px; padding: 12px; background: white; }
-        .image-neutre { height: 110px; display: flex; align-items: center; justify-content: center; background: #eee; border-radius: 6px; }
-        .carte form { margin-top: auto; }
-        .carte button { width: 100%; }
-        @media (max-width: 900px) { .grille { grid-template-columns: repeat(2, 1fr); } }
-        @media (max-width: 600px) { .boutique, .grille { grid-template-columns: 1fr; } }
-    </style>
-
     <h1>Boutique</h1>
 
-    <div class="boutique">
-        <aside>
+    <div class="catalogue">
+        <aside class="carte">
             <form class="filtres" method="GET" action="{{ route('boutique.index') }}">
                 <label>
                     Recherche
@@ -74,10 +60,10 @@
                             <a href="{{ route('boutique.show', $medicament) }}">{{ $medicament->nom }}</a>
                         </h3>
                         <p>{{ $medicament->dosage }} - {{ $medicament->forme }}</p>
-                        <p><strong>{{ number_format($medicament->prix, 2, ',', ' ') }} DH</strong></p>
+                        <p class="prix"><strong>{{ number_format($medicament->prix, 2, ',', ' ') }} DH</strong></p>
 
                         @if ($medicament->ordonnance_requise)
-                            <p>Ordonnance requise</p>
+                            <p><span class="badge">Ordonnance requise</span></p>
                         @endif
 
                         <form method="POST" action="{{ route('panier.store', $medicament) }}">
