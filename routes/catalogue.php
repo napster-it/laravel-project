@@ -14,9 +14,13 @@ Route::prefix('admin')
             ->name('catalogue');
 
         // Gestion des catégories
-        Route::resource('categories', CategorieController::class);
+        // Le paramètre doit s'appeler {categorie}, comme dans le contrôleur
+        Route::resource('categories', CategorieController::class)
+            ->parameters(['categories' => 'categorie'])
+            ->except('show');
 
         // Gestion des médicaments
-        Route::resource('medicaments', MedicamentController::class);
+        Route::resource('medicaments', MedicamentController::class)
+            ->except('show');
 
     });
